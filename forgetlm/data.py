@@ -74,3 +74,18 @@ def split_users(users):
             train[name] = text
 
     return dict(sorted(train.items())), dict(sorted(val.items()))
+
+
+def join_users(users):
+    users = dict(sorted(users.items())) # Sort the users dictionary by keys
+    return "".join(users.values())
+
+
+def load_ids(path="data/input.txt"):
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+
+    chars, stoi = build_vocab(text) # Build the vocabulary and character-to-index mapping
+    users = load_users(path) # Load the users and their corresponding speeches
+    train_ids, val_ids = split_users(users) # Split the users into training and validation sets
+    return chars, stoi, encode(join_users(train_ids), stoi), encode(join_users(val_ids), stoi) # Return the characters, character-to-index mapping, encoded training data, and encoded validation data
