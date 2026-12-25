@@ -35,3 +35,17 @@ def build_vocab(text):
         stoi[chars[i]] = i # Create a mapping from character to index
 
     return chars, stoi
+
+def encode(text, stoi):
+    array = []
+    for char in text: # Iterate through each character in the text
+        array.append(stoi[char])
+    result = np.array(array, dtype=np.int64) # Convert the array to a numpy array of type int64
+    return result
+
+
+def decode(ids, chars):
+    text = []
+    for id in ids: # Iterate through each index in the ids array
+        text.append(chars[id]) # Append the character corresponding to the index to the text
+    return "".join(text) # Join the list of characters into a single string
