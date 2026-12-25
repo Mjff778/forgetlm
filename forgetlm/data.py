@@ -21,3 +21,17 @@ def load_users(path):
         users[speaker] += speech + "\n\n"  # Append the speech to the user speeches
 
     return users
+
+
+def build_vocab(text):
+    chars = set()
+    for char in text: # Iterate through each character in the text
+        chars.add(char)
+
+    chars = sorted(chars) # Sort the characters in ascending order
+
+    stoi = {}
+    for i in range(len(chars)):
+        stoi[chars[i]] = i # Create a mapping from character to index
+
+    return chars, stoi
