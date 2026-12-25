@@ -1,1 +1,23 @@
 import numpy as np
+
+def load_users(path):
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+
+    users = {}
+    text = text.split("\n\n")
+
+    for speech in text:
+        lines = speech.partition("\n") #Split each speech into lines
+        speaker = lines[0]
+        speaker = speaker.strip() 
+
+        if not speaker.endswith(":") or lines[2] == "": # Check if the speaker name ends with a colon and if speaker has content in the speech
+            continue  # Skip this speech if the speaker name is not valid or if the speech is empty 
+
+        speaker = speaker.strip(":")  # Remove the colon from the speaker name
+        if speaker not in users:
+            users[speaker] = ""
+        users[speaker] += speech + "\n\n"  # Append the speech to the user speeches
+
+    return users
